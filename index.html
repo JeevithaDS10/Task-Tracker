@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskHive 🐝 - Login / Signup</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container auth">
+    <h1>TaskHive</h1>
+    <p>“Organize your tasks, boost productivity!”</p>
+
+    <div class="tabs">
+      <button id="loginTab" class="active">Login</button>
+      <button id="signupTab">Sign Up</button>
+    </div>
+
+    <form id="loginForm">
+      <input type="email" id="loginEmail" placeholder="Email" autocomplete="email" required>
+      <input type="password" id="loginPassword" placeholder="Password" autocomplete="current-password" required>
+      <button type="submit">Login</button>
+    </form>
+
+    <form id="signupForm" style="display:none;">
+      <input type="email" id="signupEmail" placeholder="Email" autocomplete="email" required>
+      <input type="password" id="signupPassword" placeholder="Password" autocomplete="new-password" required>
+      <input type="password" id="signupConfirmPassword" placeholder="Confirm Password" autocomplete="new-password" required>
+      <button type="submit">Sign Up</button>
+    </form>
+  </div>
+
+  <script defer src="index.js"></script>
+</body>
+</html>

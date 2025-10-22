@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Tracker Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="dashboard-header">
+      <h1>Task Tracker</h1>
+      <button id="logoutBtn" class="secondary">Logout</button>
+    </div>
+
+    <p id="quote">Motivational quote here</p>
+
+    <div class="grid">
+      <!-- Calendar Section -->
+      <div class="card calendar-section">
+        <h3>Calendar</h3>
+        <p>Selected Date: <span id="selectedDate"></span></p>
+        <div>
+          <button id="prevMonth">Prev</button>
+          <button id="nextMonth">Next</button>
+        </div>
+        <div id="calendar" class="calendar-grid"></div>
+      </div>
+
+      <!-- Tasks Section -->
+      <div class="card tasks-section">
+        <h3>Tasks</h3>
+        <div class="add-task">
+          <input type="text" id="taskName" placeholder="Enter task name" />
+          <select id="taskPriority">
+            <option value="High">High</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="Low">Low</option>
+          </select>
+          <input type="time" id="taskTime" />
+          <button id="addTask">Add Task</button>
+        </div>
+        <ul id="taskList" class="task-list"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="dashboard.js" defer></script>
+</body>
+</html>

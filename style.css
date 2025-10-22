@@ -1,0 +1,190 @@
+:root {
+  --bg: #0f172a;
+  --card: #111827;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --accent: #22d3ee;
+  --accent-2: #f59e0b;
+  --good: #10b981;
+  --bad: #ef4444;
+  --border: #1f2937;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: radial-gradient(1200px 800px at 10% 10%, #0b1020, #0a0f1f 40%, #070b18 80%), var(--bg);
+  color: var(--text);
+}
+
+.container {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+}
+
+.auth {
+  max-width: 420px;
+  background: rgba(17, 24, 39, 0.8);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.tabs button {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  background: #0b1224;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.tabs button.active {
+  background: linear-gradient(135deg, #0ea5e9, #22d3ee);
+  color: #041018;
+  font-weight: 600;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+input, select, button {
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #0b1224;
+  color: var(--text);
+}
+button {
+  cursor: pointer;
+  background: linear-gradient(135deg, #22d3ee, #0ea5e9);
+  color: #041018;
+  font-weight: 700;
+}
+button.secondary {
+  background: #0b1224;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media (max-width: 800px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+.card {
+  background: rgba(17, 24, 39, 0.75);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem;
+}
+
+.calendar-section h3,
+.tasks-section h3 { margin-top: 0; }
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin: 0.75rem 0;
+}
+.cal-header {
+  text-align: center;
+  font-weight: 700;
+  color: var(--accent);
+  padding: 0.25rem 0;
+}
+.weekday {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.day {
+  position: relative;
+  text-align: center;
+  padding: 0.6rem 0;
+  background: #0b1224;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.05s ease;
+}
+.day:hover { transform: translateY(-1px); }
+.day.selected {
+  outline: 2px solid var(--accent);
+}
+.day .dot {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  background: var(--accent-2);
+  border-radius: 50%;
+}
+.day.empty {
+  background: transparent;
+  border: none;
+  cursor: default;
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.75rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.task {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0b1224;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.6rem 0.7rem;
+}
+.task.completed .task-name { text-decoration: line-through; color: var(--muted); }
+.task-actions button {
+  margin-left: 0.5rem;
+}
+.badge {
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+}
+.badge.high { background: rgba(239, 68, 68, 0.15); color: #fecaca; }
+.badge.medium { background: rgba(245, 158, 11, 0.15); color: #fde68a; }
+.badge.low { background: rgba(16, 185, 129, 0.15); color: #bbf7d0; }
+
+.add-task {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.add-task input[type="text"] { flex: 1 1 220px; }
